@@ -64,6 +64,12 @@ export function ServiceIcon({ title, className = "h-6 w-6" }: ServiceIconProps) 
           <path d="M5 20V8l7-4 7 4v12M5 12h14" />
         </svg>
       );
+    case "Specialty Projects":
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden {...common}>
+          <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 24 24" aria-hidden {...common}>

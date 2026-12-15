@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   title: "Pavers, Concrete, Pergolas & Outdoor Services",
   description:
-    "Explore concrete, masonry, paver, pergola, deck, fence, fire pit, and retaining wall services from All-Star Custom Construction LLC in Central Florida.",
+    "Explore concrete, masonry, paver, pergola, deck, fence, fire pit, and retaining wall services, plus pressure washing and specialty projects, from All-Star Custom Construction LLC in Central Florida.",
 };
 
 const detailedServices = [
@@ -131,6 +131,18 @@ const detailedServices = [
       "Creates more usable, organized yard space",
     ],
     reason: "Homeowners choose retaining walls for both engineering value and curb appeal.",
+  },
+  {
+    id: "specialty-projects",
+    title: "Specialty Projects",
+    overview:
+      "Not every job fits a category. We also take on pressure washing, small repairs, and other one-off outdoor projects around your home. Tell us what you need and we will let you know if it's a fit.",
+    benefits: [
+      "Pressure washing for driveways, patios, walkways, and pavers",
+      "Small repairs and one-off outdoor jobs",
+      "One trusted crew for the odd jobs as well as the big builds",
+    ],
+    reason: "Homeowners like having one reliable contractor to call for the small jobs too.",
   },
 ];
 

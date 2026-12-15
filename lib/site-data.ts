@@ -66,6 +66,11 @@ export const coreServices = [
     summary:
       "Grade control that works: proper base, drainage, and structure to reclaim usable yard and protect your landscape.",
   },
+  {
+    title: "Specialty Projects",
+    summary:
+      "Pressure washing, small repairs, and the odd jobs that don't fit a category: if it's on your property, ask us. We'll tell you straight whether it's a fit.",
+  },
 ];
 
 export const serviceAreas = [

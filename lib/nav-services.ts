@@ -56,4 +56,9 @@ export const servicesNavItems: NavServiceItem[] = [
     label: "Retaining Walls",
     description: "Grade control, drainage, and usable yard space.",
   },
+  {
+    id: "specialty-projects",
+    label: "Specialty Projects",
+    description: "Pressure washing, small repairs, and other odd jobs.",
+  },
 ];

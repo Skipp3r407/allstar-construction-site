@@ -54,6 +54,13 @@ function faqsByServiceLine(): ChatbotFaq[] {
 }
 
 const staticFaqs: ChatbotFaq[] = [
+  {
+    id: "faq-specialty-1",
+    category: "general",
+    keywords: ["pressure washing", "pressure wash", "power washing", "odd jobs", "small job", "other jobs", "repairs", "specialty"],
+    question: "Do you do pressure washing or other odd jobs?",
+    answer: `Yes. Beyond concrete, pavers, and masonry, we take on specialty projects like pressure washing, small repairs, and other one-off outdoor jobs. Tell us what you need on the Contact page or call ${phone} and we'll let you know if it's a fit.`,
+  },
   // —— General (1–10) ——
   {
     id: "faq-g-01",

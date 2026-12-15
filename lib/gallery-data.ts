@@ -12,7 +12,8 @@ const ELEVATE_FEED_URL = "https://elevatedigitalstudios.net/api/gallery/all-star
 export const GALLERY_REVALIDATE_SECONDS = 300;
 /** Photos shown in the home page's featured section. */
 const FEATURED_COUNT = 6;
-export const MISC_CATEGORY = "Miscellaneous";
+/** Section for odd jobs (pressure washing, repairs, one-offs). Shown as a gallery filter once it has photos. */
+export const MISC_CATEGORY = "Specialty Projects";
 
 export const GALLERY_FILTER_CATEGORIES = [
   "Concrete",
@@ -161,7 +162,7 @@ export async function getAllGalleryItems(): Promise<GalleryItem[]> {
   return [...(await getJobPhotos()), ...galleryItems];
 }
 
-/** Filter buttons: the standard categories, then any Tony created that have photos (Miscellaneous last). */
+/** Filter buttons: the standard categories, then any Tony created that have photos (Specialty Projects last). */
 export function getGalleryCategories(items: GalleryItem[]): string[] {
   const standard: string[] = [...GALLERY_FILTER_CATEGORIES];
   const extra = [...new Set(items.map((i) => i.category))].filter((c) => !standard.includes(c));
