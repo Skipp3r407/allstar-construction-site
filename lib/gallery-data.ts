@@ -130,7 +130,8 @@ type FeedItem = { id: string; caption: string; added: string; category?: string;
 /** Short card title from a caption: its first sentence or clause, or "<Category> Project". */
 function titleFrom(caption: string, category: string): string {
   const first = caption.split(/[.:!?\n]| - | – /)[0].trim();
-  return first && first.length <= 60 ? first : `${category} Project`;
+  if (first && first.length <= 60) return first;
+  return category === MISC_CATEGORY ? "Specialty Project" : `${category} Project`;
 }
 
 /** Tony's approved job photos, newest first, each in the category it was uploaded under. Empty if the feed is down. */
@@ -141,7 +142,11 @@ export async function getJobPhotos(): Promise<GalleryItem[]> {
     const data = (await res.json()) as { items?: FeedItem[] };
     return (data.items || []).map((i) => {
       const category = i.category?.trim() || MISC_CATEGORY;
-      const caption = i.caption?.trim() || `${category} work by All-Star Custom Construction in Central Florida.`;
+      const caption =
+        i.caption?.trim() ||
+        (category === MISC_CATEGORY
+          ? "A specialty project by All-Star Custom Construction in Central Florida."
+          : `${category} work by All-Star Custom Construction in Central Florida.`);
       return {
         id: `job-${i.id}`,
         src: i.src,
