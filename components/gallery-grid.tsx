@@ -13,6 +13,11 @@ function isSvgSrc(src: string) {
   return src.endsWith(".svg") || src.endsWith(".svg?url");
 }
 
+/** SVGs and job photos from the Elevate feed (which redirect to short-lived storage links) skip image optimization. */
+function skipOptimize(src: string) {
+  return isSvgSrc(src) || /^https?:\/\//.test(src);
+}
+
 function GalleryCard({
   item,
   filteredIndex,
@@ -48,7 +53,7 @@ function GalleryCard({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition duration-500 ease-out motion-reduce:transition-none group-hover:scale-[1.04]"
             priority={priority}
-            unoptimized={isSvgSrc(item.src)}
+            unoptimized={skipOptimize(item.src)}
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent opacity-90 transition duration-300 group-hover:opacity-100" />
           <div className="pointer-events-none absolute inset-0 ring-0 transition duration-300 group-hover:ring-2 group-hover:ring-inset group-hover:ring-[#d4a017]/35" />
@@ -220,7 +225,7 @@ export function GalleryGrid({
                 fill
                 className="object-contain"
                 sizes="100vw"
-                unoptimized={isSvgSrc(current.src)}
+                unoptimized={skipOptimize(current.src)}
               />
               <button
                 type="button"

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { HomePageContent } from "@/components/home-page-content";
 import { getFeaturedGalleryItems } from "@/lib/gallery-data";
 
+/** Re-check for newly published job photos every 5 minutes. */
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: { absolute: "All-Star Custom Construction | Central Florida Pavers & Concrete" },
@@ -20,8 +23,8 @@ const trustPoints = [
   "Local expertise across Orlando and Central Florida neighborhoods",
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
-    <HomePageContent trustPoints={trustPoints} featuredGallery={getFeaturedGalleryItems()} />
+    <HomePageContent trustPoints={trustPoints} featuredGallery={await getFeaturedGalleryItems()} />
   );
 }

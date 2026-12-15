@@ -68,7 +68,7 @@ export function HomePageContent({ trustPoints, featuredGallery }: HomePageConten
                 <p className="text-sm font-semibold leading-snug">Clear quotes &amp; steady communication</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
-                <p className="text-sm font-semibold leading-snug">See what we build in our project gallery</p>
+                <p className="text-sm font-semibold leading-snug">See our recent projects just below</p>
               </div>
             </div>
 
@@ -81,6 +81,29 @@ export function HomePageContent({ trustPoints, featuredGallery }: HomePageConten
               </span>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Top photos, right under the hero. Tony's starred job photos (or his newest ones), topped up with examples. */}
+      <section className="bg-white section-pad">
+        <div className="container-main">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <Reveal direction="up">
+              <SectionHeading
+                eyebrow="Featured Projects"
+                title="Craftsmanship You Can See"
+                description="A few of our favorite pavers, pergolas, concrete, fire pits, retaining walls, and more across Orlando and Central Florida."
+              />
+            </Reveal>
+            <Reveal direction="up" className="shrink-0">
+              <Link href="/gallery" className="btn-secondary">
+                View Full Gallery
+              </Link>
+            </Reveal>
+          </div>
+          <Reveal direction="up-zoom" className="mt-10">
+            <GalleryGrid items={featuredGallery} enableLightbox />
+          </Reveal>
         </div>
       </section>
 
@@ -162,26 +185,6 @@ export function HomePageContent({ trustPoints, featuredGallery }: HomePageConten
       </section>
 
       <section className="bg-white section-pad">
-        <div className="container-main">
-          <Reveal direction="up">
-            <SectionHeading
-              eyebrow="Our Work"
-              title="Craftsmanship You Can See"
-              description="Pavers, pergolas, concrete, fire pits, retaining walls, and more across Orlando and Central Florida."
-            />
-          </Reveal>
-          <Reveal direction="up-zoom" className="mt-10">
-            <GalleryGrid items={featuredGallery} enableLightbox />
-          </Reveal>
-          <Reveal direction="up" className="mt-8 inline-block">
-            <Link href="/gallery" className="btn-secondary">
-              View Full Gallery
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section-pad">
         <div className="container-main">
           <Reveal direction="up">
             <SectionHeading
