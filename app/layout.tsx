@@ -6,6 +6,7 @@ import { Chatbot } from "@/components/Chatbot";
 import ScrollToTop from "@/components/ScrollToTop";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { HideOnConnect } from "@/components/hide-on-connect";
 import { company, coreServices, serviceAreas } from "@/lib/site-data";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -58,11 +59,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <Header />
+        <HideOnConnect>
+          <Header />
+        </HideOnConnect>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <ScrollToTop />
-        <Chatbot />
+        <HideOnConnect>
+          <Footer />
+        </HideOnConnect>
+        <HideOnConnect>
+          <ScrollToTop />
+        </HideOnConnect>
+        <HideOnConnect>
+          <Chatbot />
+        </HideOnConnect>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
